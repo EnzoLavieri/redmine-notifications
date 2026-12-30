@@ -3,15 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Configurações · Notificador do Redmine</title>
+  <title>Notificador do Redmine</title>
   <link rel="icon" href="icons/32.png">
   <link rel="stylesheet" href="ui.css">
   <link rel="stylesheet" href="options.css">
 </head>
 <body>
   <main>
-    <h1>Notificador do Redmine</h1>
-
     <div class="forms">
       <form id="connect-form">
         <h2>Conexão</h2>
@@ -40,6 +38,7 @@
 
         <fieldset>
           <legend>Avisar quando</legend>
+          <label class="check"><input type="checkbox" name="type" value="assigned_to_me"> uma tarefa for atribuída a mim</label>
           <label class="check"><input type="checkbox" name="type" value="created"> uma tarefa for aberta</label>
           <label class="check"><input type="checkbox" name="type" value="comment"> alguém comentar</label>
           <label class="check"><input type="checkbox" name="type" value="status"> o status mudar</label>
@@ -68,6 +67,10 @@
       </form>
     </div>
   </main>
+  <footer>
+    <span>Notificador do Redmine</span>
+    <a href="https://github.com/EnzoLavieri" target="_blank" rel="noopener noreferrer">Criado por Enzo</a>
+  </footer>
   <script type="module" src="options.js"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ const typeBoxes = [...document.querySelectorAll('input[name="type"]')];
 
 const DEFAULTS = {
   includeSubprojects: false,
-  types: ['created', 'comment', 'status', 'assignee', 'other'],
+  types: ['assigned_to_me', 'created', 'comment', 'status', 'assignee', 'other'],
   ignoreOwn: true,
   onlyMine: false,
   interval: 1,

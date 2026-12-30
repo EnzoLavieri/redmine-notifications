@@ -38,7 +38,8 @@ Os avisos valem a partir desse momento. O que aconteceu antes não aparece.
 ## Bom saber
 
 - Com o Chrome fechado não há avisos. Ao abrir de novo, a extensão busca o que aconteceu nesse período.
-- Mais de 5 movimentações de uma vez viram um único aviso. A lista completa fica no ícone (últimas 100).
+- **Uma tarefa for atribuída a mim** gera um aviso com o título "Atribuída a você", tanto em tarefa nova quanto em troca de responsável. Atribuição a um grupo do qual você faz parte não conta.
+- Mais de 5 movimentações de uma vez viram um único aviso, menos as atribuídas a você, que continuam separadas (até 5). A lista completa fica no ícone (últimas 100).
 - A chave de API fica guardada só neste perfil do Chrome, sem criptografia própria. Ela dá o mesmo acesso que o seu usuário tem no Redmine; não a compartilhe.
 - **Desconectar**, na parte de Conexão das configurações, apaga a chave e todos os dados da extensão.
 - Depois de editar o código, clique em recarregar no cartão da extensão em `chrome://extensions`.

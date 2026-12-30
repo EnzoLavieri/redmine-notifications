@@ -1,5 +1,5 @@
 import { originPattern } from './lib/redmine.js';
-import { isWanted, poll } from './lib/poll.js';
+import { isHighlighted, isWanted, poll } from './lib/poll.js';
 
 const ALARM = 'check';
 const HISTORY_LIMIT = 100;
@@ -49,7 +49,10 @@ async function runCheck() {
       await storage.set({ status: { ...status, error, failures: (status?.failures ?? 0) + 1 } });
       return;
     }
-    const fresh = result.events.filter((event) => isWanted(event, config)).map((event) => ({ ...event, read: false }));
+    const fresh = result.events.filter((event) => isWanted(event, config)).map((event) => {
+      const highlight = isHighlighted(event, config);
+      return { ...event, highlight, title: highlight ? `Atribuída a você: ${event.title}` : event.title, read: false };
+    });
     await storage.set({
       state: result.state,
       history: [...fresh.toReversed(), ...history].slice(0, HISTORY_LIMIT),
@@ -85,12 +88,16 @@ function show(id, title, message, contextMessage) {
 }
 
 async function notify(events, config) {
+  let single = events;
   if (events.length > MAX_NOTIFICATIONS) {
-    const issues = new Set(events.map((event) => event.issueId)).size;
-    await show(SUMMARY_ID, `${events.length} movimentações no Redmine`, `Em ${issues} ${issues === 1 ? 'tarefa' : 'tarefas'}. Clique para abrir o projeto.`, config.projectName);
-    return;
+    // O que caiu para a pessoa continua com aviso próprio, fora do resumo.
+    const highlighted = events.filter((event) => event.highlight);
+    single = highlighted.length <= MAX_NOTIFICATIONS ? highlighted : [];
+    const grouped = events.filter((event) => !single.includes(event));
+    const issues = new Set(grouped.map((event) => event.issueId)).size;
+    await show(SUMMARY_ID, `${grouped.length} ${grouped.length === 1 ? 'movimentação' : 'movimentações'} no Redmine`, `Em ${issues} ${issues === 1 ? 'tarefa' : 'tarefas'}. Clique para abrir o projeto.`, config.projectName);
   }
-  for (const event of events) {
+  for (const event of single) {
     await show(event.key, event.title, `${event.actor}: ${event.text}`, event.project);
   }
 }
