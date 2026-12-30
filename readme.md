@@ -6,10 +6,11 @@ Ela só lê dados. Nada no Redmine é alterado.
 
 ## Instalar
 
-1. No Chrome, abra `chrome://extensions`.
-2. Ligue o **Modo do desenvolvedor**, no canto superior direito.
-3. Clique em **Carregar sem compactação** e escolha esta pasta (a que contém o `manifest.json`).
-4. A página de configurações abre sozinha.
+1. Faça o clone desse repositório.
+2. No Chrome, abra `chrome://extensions`.
+3. Ligue o **Modo do desenvolvedor**, no canto superior direito.
+4. Clique em **Carregar sem compactação** e escolha corretamente o caminho absoluto de onde voce fez o clone.
+5. A extenção vai abrir automaticamente.
 
 Para ver o contador sempre, clique no ícone de quebra-cabeça do Chrome e fixe a extensão.
 
