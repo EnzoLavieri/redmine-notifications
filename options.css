@@ -1,0 +1,33 @@
+main { max-width: 1048px; margin: 0 auto; padding: 40px 20px 64px; }
+h1 { font-size: 22px; font-weight: 600; margin-bottom: 28px; }
+h2, legend { font-size: 15px; font-weight: 600; padding: 0; margin-bottom: 10px; }
+
+/* Lado a lado quando cabem; um embaixo do outro em janelas estreitas. */
+.forms { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 48px; }
+.forms > form { flex: 1 1 340px; min-width: 0; max-width: 480px; }
+
+form { display: grid; }
+#config-form { gap: 28px; }
+section, fieldset { display: grid; min-width: 0; }
+
+label { margin-bottom: 4px; }
+input[type="text"], input[type="password"], select {
+  width: 100%;
+  margin-bottom: 14px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+}
+select option { background: var(--bg); color: var(--text); }
+#interval { width: auto; justify-self: start; margin-bottom: 0; }
+label[for="interval"] { margin-top: 12px; }
+.check { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 0; }
+.check input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+
+.help { margin: -8px 0 16px; color: var(--muted); font-size: 13px; }
+.notice { margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.row p { flex: 1 1 200px; color: var(--muted); }
+.row p.error { color: var(--unread); }
+#disconnect-area { margin-top: 20px; }

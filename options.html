@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Configurações · Notificador do Redmine</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Notificador do Redmine</h1>
+
+    <div class="forms">
+      <form id="connect-form">
+        <h2>Conexão</h2>
+        <label for="base-url">Endereço do Redmine</label>
+        <input id="base-url" type="text" inputmode="url" placeholder="https://redmine.suaempresa.com.br" autocomplete="off" spellcheck="false" required>
+
+        <label for="api-key">Chave de API</label>
+        <input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-help" required>
+        <p class="help" id="key-help">No Redmine, abra "Minha conta" e clique em "Exibir" na chave de acesso à API. Ela fica guardada só neste navegador.</p>
+
+        <p class="notice" id="http-warning" hidden>Este endereço usa http, sem criptografia. A chave pode ser lida por quem estiver na mesma rede. Prefira https, se o servidor oferecer.</p>
+        <div class="row">
+          <button class="secondary" id="connect">Conectar</button>
+          <p id="connect-status" role="status"></p>
+        </div>
+        <p id="disconnect-area" hidden><button class="link" type="button" id="disconnect">Desconectar e apagar a chave deste navegador</button></p>
+      </form>
+
+      <form id="config-form" hidden>
+        <section>
+          <h2>Projeto</h2>
+          <label for="project">Projeto acompanhado</label>
+          <select id="project" required></select>
+          <label class="check"><input type="checkbox" id="include-subprojects"> Incluir subprojetos</label>
+        </section>
+
+        <fieldset>
+          <legend>Avisar quando</legend>
+          <label class="check"><input type="checkbox" name="type" value="created"> uma tarefa for aberta</label>
+          <label class="check"><input type="checkbox" name="type" value="comment"> alguém comentar</label>
+          <label class="check"><input type="checkbox" name="type" value="status"> o status mudar</label>
+          <label class="check"><input type="checkbox" name="type" value="assignee"> o responsável mudar</label>
+          <label class="check"><input type="checkbox" name="type" value="other"> outro campo mudar (prazo, prioridade, anexos…)</label>
+        </fieldset>
+
+        <section>
+          <h2>Preferências</h2>
+          <label class="check"><input type="checkbox" id="ignore-own"> Ignorar o que eu mesmo fizer</label>
+          <label class="check"><input type="checkbox" id="only-mine"> Só tarefas atribuídas a mim</label>
+          <label for="interval">Verificar a cada</label>
+          <select id="interval">
+            <option value="1">1 minuto</option>
+            <option value="2">2 minutos</option>
+            <option value="5">5 minutos</option>
+            <option value="15">15 minutos</option>
+          </select>
+        </section>
+
+        <div class="row">
+          <button class="primary" id="save">Salvar</button>
+          <button class="secondary" type="button" id="test">Testar aviso</button>
+          <p id="save-status" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

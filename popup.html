@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Notificador do Redmine</title>
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section id="setup" hidden>
+    <h1>Falta conectar ao Redmine</h1>
+    <p>Informe o endereço, sua chave de API e o projeto que quer acompanhar.</p>
+    <button class="primary" id="open-setup">Configurar</button>
+  </section>
+
+  <main id="main" hidden>
+    <header>
+      <div>
+        <h1 id="project"></h1>
+        <p id="checked" role="status"></p>
+      </div>
+      <button class="icon" id="refresh" title="Verificar agora" aria-label="Verificar agora">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 3v3.5h-3.5"/></svg>
+      </button>
+      <button class="icon" id="settings" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h7M14 6h3M3 14h3M10 14h7"/><circle cx="12" cy="6" r="2"/><circle cx="8" cy="14" r="2"/></svg>
+      </button>
+    </header>
+    <p id="error" class="notice" role="alert" hidden></p>
+    <ul id="events"></ul>
+    <p id="empty" hidden>Nenhuma movimentação desde que você conectou. Quando algo mudar, aparece aqui e em um aviso na tela.</p>
+    <footer>
+      <button class="link" id="open-project">Abrir projeto</button>
+      <button class="link" id="mark-all">Marcar tudo como lido</button>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
